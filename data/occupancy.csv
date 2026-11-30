@@ -3267,6 +3267,36 @@ run_at,club,date,weekday,days_ahead,court,total_blocks,booked_blocks,occupancy_p
 2026-11-30 06:07,TSG Lechhausen,2026-12-04,Fr,4,Court 1,28,0,0.0,0.0,0.0,0.0,08:00,............................,
 2026-11-30 06:07,TSG Lechhausen,2026-12-04,Fr,4,Court 2,28,0,0.0,0.0,0.0,0.0,08:00,............................,
 2026-11-30 06:07,TSG Lechhausen,2026-12-04,Fr,4,Court 3,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2026-11-30 10:07,Serve One Langweid,2026-11-30,Mo,0,ALLE,81,38,46.9,22.2,23.3,69.0,10:30,,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Langweid,2026-11-30,Mo,0,Padel 1 Doppel,27,12,44.4,33.3,0.0,78.6,10:30,X............XXXXXXXXXXX...,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Langweid,2026-11-30,Mo,0,Padel 2 Doppel,27,12,44.4,0.0,10.0,78.6,10:30,............XXXXXXXXXXXX...,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Langweid,2026-11-30,Mo,0,Padel 3 Einzel,27,14,51.9,33.3,60.0,50.0,10:30,X..XX..XXXX..XXXXXXX.......,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Langweid,2026-12-04,Fr,4,ALLE,114,45,39.5,7.1,46.7,66.7,05:00,,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Langweid,2026-12-04,Fr,4,Padel 1 Doppel,38,21,55.3,21.4,60.0,85.7,05:00,........XX...XXX....XXXXXXXXX..XXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Langweid,2026-12-04,Fr,4,Padel 2 Doppel,38,20,52.6,0.0,60.0,100.0,05:00,..................XXXXXXXXXXXXXXXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Langweid,2026-12-04,Fr,4,Padel 3 Einzel,38,4,10.5,0.0,20.0,14.3,05:00,......................XXXX............,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Bergheim,2026-11-30,Mo,0,ALLE,46,20,43.5,0.0,10.0,90.0,10:30,,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Bergheim,2026-11-30,Mo,0,Single Court,23,10,43.5,0.0,20.0,80.0,10:30,...XX........XXXXXXXX..,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Bergheim,2026-11-30,Mo,0,Doppel Court,23,10,43.5,0.0,0.0,100.0,10:30,.............XXXXXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Bergheim,2026-12-04,Fr,4,ALLE,60,33,55.0,80.0,15.0,70.0,07:00,,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Bergheim,2026-12-04,Fr,4,Single Court,30,15,50.0,80.0,10.0,60.0,07:00,XXXXXXX..XX.........XXXXXX....,nachgeholt um 10:17
+2026-11-30 10:07,Serve One Bergheim,2026-12-04,Fr,4,Doppel Court,30,18,60.0,80.0,20.0,80.0,07:00,XXXXXXXX......XX....XXXXXXXX..,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-11-30,Mo,0,ALLE,168,95,56.5,52.4,21.4,89.6,10:30,,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-11-30,Mo,0,Padel 1 | Double,24,15,62.5,100.0,10.0,100.0,10:30,XXX.........XXXXXXXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-11-30,Mo,0,Padel 2 | Double,24,17,70.8,100.0,30.0,100.0,10:30,XXXXX.......XXXXXXXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-11-30,Mo,0,Padel 3 | Double,24,16,66.7,66.7,30.0,100.0,10:30,XX........XXXXXXXXXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-11-30,Mo,0,Padel 4 | Double,24,10,41.7,0.0,10.0,81.8,10:30,............XXXXXXXXXX..,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-11-30,Mo,0,Padel 5 | Double,24,17,70.8,100.0,30.0,100.0,10:30,XXXX.......XXXXXXXXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-11-30,Mo,0,Padel 6 | Single,24,10,41.7,0.0,20.0,72.7,10:30,...XX........XXXXXXXX...,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-11-30,Mo,0,Padel 7 | Single,24,10,41.7,0.0,20.0,72.7,10:30,...........XXXXXXXXXX...,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-12-04,Fr,4,ALLE,203,109,53.7,26.8,61.4,66.2,08:00,,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-12-04,Fr,4,Padel 1 | Double,29,23,79.3,75.0,100.0,63.6,08:00,XXXX..XXXXXXXXXXXXX..XXXXXX..,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-12-04,Fr,4,Padel 2 | Double,29,20,69.0,37.5,80.0,81.8,08:00,....XXX...XXXXXXXXX..XXXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-12-04,Fr,4,Padel 3 | Double,29,25,86.2,75.0,100.0,81.8,08:00,..XXXXXXXXXXXXXXXX..XXXXXXXXX,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-12-04,Fr,4,Padel 4 | Double,29,15,51.7,0.0,60.0,81.8,08:00,..........XXXXXX..XXXXXXXXX..,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-12-04,Fr,4,Padel 5 | Double,29,13,44.8,0.0,70.0,54.5,08:00,..........XXXXXXX..XXX....XXX,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-12-04,Fr,4,Padel 6 | Single,29,8,27.6,0.0,0.0,72.7,08:00,..................XXXXXXXX...,nachgeholt um 10:17
+2026-11-30 10:07,4030 Padel Club Augsburg,2026-12-04,Fr,4,Padel 7 | Single,29,5,17.2,0.0,20.0,27.3,08:00,................XX....XXX....,nachgeholt um 10:17
 2026-11-30 10:07,DJK Lechhausen,2026-11-30,Mo,0,ALLE,50,0,0.0,0.0,0.0,0.0,10:30,,
 2026-11-30 10:07,DJK Lechhausen,2026-11-30,Mo,0,Padel-Court 1,25,0,0.0,0.0,0.0,0.0,10:30,.........................,
 2026-11-30 10:07,DJK Lechhausen,2026-11-30,Mo,0,Padel-Court 2,25,0,0.0,0.0,0.0,0.0,10:30,.........................,

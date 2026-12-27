@@ -6831,3 +6831,47 @@ run_at,club,date,weekday,days_ahead,court,total_blocks,booked_blocks,occupancy_p
 2026-12-27 06:06,TSG Lechhausen,2026-12-31,Do,4,Court 1,28,0,0.0,0.0,0.0,0.0,08:00,............................,
 2026-12-27 06:06,TSG Lechhausen,2026-12-31,Do,4,Court 2,28,0,0.0,0.0,0.0,0.0,08:00,............................,
 2026-12-27 06:06,TSG Lechhausen,2026-12-31,Do,4,Court 3,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2026-12-27 10:07,Serve One Langweid,2026-12-27,So,0,ALLE,81,81,100.0,100.0,100.0,100.0,10:30,,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,Serve One Langweid,2026-12-27,So,0,Padel 1 Doppel,27,27,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,Serve One Langweid,2026-12-27,So,0,Padel 2 Doppel,27,27,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,Serve One Langweid,2026-12-27,So,0,Padel 3 Einzel,27,27,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,Serve One Langweid,2026-12-31,Do,4,ALLE,114,45,39.5,40.5,90.0,2.4,05:00,,
+2026-12-27 10:07,Serve One Langweid,2026-12-31,Do,4,Padel 1 Doppel,38,16,42.1,42.9,100.0,0.0,05:00,........XXXXXXXXXXXXXXXX..............,
+2026-12-27 10:07,Serve One Langweid,2026-12-31,Do,4,Padel 2 Doppel,38,16,42.1,35.7,100.0,7.1,05:00,.........XXXXXXXXXXXXXXXX.............,
+2026-12-27 10:07,Serve One Langweid,2026-12-31,Do,4,Padel 3 Einzel,38,13,34.2,42.9,70.0,0.0,05:00,........XXXXXXXXXXXXX.................,
+2026-12-27 10:07,Serve One Bergheim,2026-12-27,So,0,ALLE,46,46,100.0,100.0,100.0,100.0,10:30,,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,Serve One Bergheim,2026-12-27,So,0,Single Court,23,23,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,Serve One Bergheim,2026-12-27,So,0,Doppel Court,23,23,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,Serve One Bergheim,2026-12-31,Do,4,ALLE,60,23,38.3,50.0,50.0,15.0,07:00,,
+2026-12-27 10:07,Serve One Bergheim,2026-12-31,Do,4,Single Court,30,8,26.7,50.0,30.0,0.0,07:00,.....XXXXX....XXX.............,
+2026-12-27 10:07,Serve One Bergheim,2026-12-31,Do,4,Doppel Court,30,15,50.0,50.0,70.0,30.0,07:00,...XXX..XXXXXXXXX...XXX.......,
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-27,So,0,ALLE,154,154,100.0,100.0,100.0,100.0,10:30,,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-27,So,0,Padel 1 | Double,22,22,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-27,So,0,Padel 2 | Double,22,22,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-27,So,0,Padel 3 | Double,22,22,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-27,So,0,Padel 4 | Double,22,22,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-27,So,0,Padel 5 | Double,22,22,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-27,So,0,Padel 6 | Single,22,22,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-27,So,0,Padel 7 | Single,22,22,100.0,100.0,100.0,100.0,10:30,XXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-31,Do,4,ALLE,203,185,91.1,71.4,97.1,100.0,08:00,,
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-31,Do,4,Padel 1 | Double,29,27,93.1,75.0,100.0,100.0,08:00,..XXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-31,Do,4,Padel 2 | Double,29,29,100.0,100.0,100.0,100.0,08:00,XXXXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-31,Do,4,Padel 3 | Double,29,26,89.7,62.5,100.0,100.0,08:00,...XXXXXXXXXXXXXXXXXXXXXXXXXX,
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-31,Do,4,Padel 4 | Double,29,24,82.8,62.5,80.0,100.0,08:00,...XXXXXXX..XXXXXXXXXXXXXXXXX,
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-31,Do,4,Padel 5 | Double,29,29,100.0,100.0,100.0,100.0,08:00,XXXXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-31,Do,4,Padel 6 | Single,29,25,86.2,50.0,100.0,100.0,08:00,....XXXXXXXXXXXXXXXXXXXXXXXXX,
+2026-12-27 10:07,4030 Padel Club Augsburg,2026-12-31,Do,4,Padel 7 | Single,29,25,86.2,50.0,100.0,100.0,08:00,....XXXXXXXXXXXXXXXXXXXXXXXXX,
+2026-12-27 10:07,DJK Lechhausen,2026-12-27,So,0,ALLE,50,0,0.0,0.0,0.0,0.0,10:30,,
+2026-12-27 10:07,DJK Lechhausen,2026-12-27,So,0,Padel-Court 1,25,0,0.0,0.0,0.0,0.0,10:30,.........................,
+2026-12-27 10:07,DJK Lechhausen,2026-12-27,So,0,Padel-Court 2,25,0,0.0,0.0,0.0,0.0,10:30,.........................,
+2026-12-27 10:07,DJK Lechhausen,2026-12-31,Do,4,ALLE,64,0,0.0,0.0,0.0,0.0,07:00,,
+2026-12-27 10:07,DJK Lechhausen,2026-12-31,Do,4,Padel-Court 1,32,0,0.0,0.0,0.0,0.0,07:00,................................,
+2026-12-27 10:07,DJK Lechhausen,2026-12-31,Do,4,Padel-Court 2,32,0,0.0,0.0,0.0,0.0,07:00,................................,
+2026-12-27 10:07,TSG Lechhausen,2026-12-27,So,0,ALLE,69,0,0.0,0.0,0.0,0.0,10:30,,
+2026-12-27 10:07,TSG Lechhausen,2026-12-27,So,0,Court 1,23,0,0.0,0.0,0.0,0.0,10:30,.......................,
+2026-12-27 10:07,TSG Lechhausen,2026-12-27,So,0,Court 2,23,0,0.0,0.0,0.0,0.0,10:30,.......................,
+2026-12-27 10:07,TSG Lechhausen,2026-12-27,So,0,Court 3,23,0,0.0,0.0,0.0,0.0,10:30,.......................,
+2026-12-27 10:07,TSG Lechhausen,2026-12-31,Do,4,ALLE,84,0,0.0,0.0,0.0,0.0,08:00,,
+2026-12-27 10:07,TSG Lechhausen,2026-12-31,Do,4,Court 1,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2026-12-27 10:07,TSG Lechhausen,2026-12-31,Do,4,Court 2,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2026-12-27 10:07,TSG Lechhausen,2026-12-31,Do,4,Court 3,28,0,0.0,0.0,0.0,0.0,08:00,............................,

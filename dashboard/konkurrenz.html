@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konkurrenzanalyse Padel Augsburg</title>
+<style>
+:root {
+  color-scheme: light;
+  --hall: #e8eef4; --surface: #fff; --ink: #14233f; --soft: #4d5d78; --line: #d3dce7;
+  --ball: #dcf03c;
+  --in: #2459c9; --in-deep: #17409c; --in-turf: #4570cc; --in-rgb: 36,89,201;
+  --out: #1f8a55; --out-deep: #125c38; --out-turf: #337d58; --out-rgb: 31,138,85;
+  --display: "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--hall); color: var(--ink); font: 16px/1.5 var(--text); }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 28px 64px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: 700 clamp(30px, 4.6vw, 54px)/1.06 var(--display); letter-spacing: -.01em; max-width: 30ch; text-wrap: balance; }
+h2 { font: 700 28px/1.15 var(--display); }
+header { padding: 44px 0 28px; }
+.about { color: var(--soft); max-width: 68ch; margin-top: 14px; }
+.sub { color: var(--soft); max-width: 72ch; margin-top: 6px; }
+
+.filters { position: sticky; top: 0; z-index: 5; background: var(--hall); display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.filters label { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--soft); }
+select { font: 600 15px var(--text); color: var(--ink); background: var(--surface); border: 1px solid #8493aa; border-radius: 6px; padding: 8px 10px; min-height: 40px; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--in); outline-offset: 2px; }
+
+.courts { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 32px 0 14px; }
+.court-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.court-head p { color: var(--soft); text-align: right; font-size: 15px; }
+.court-head strong { color: var(--ink); }
+/* Glaswände, Netz und Linien im Maßstab eines echten 20 × 10 m Platzes */
+.court { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 20 / 11.6; border: 3px solid #fff; outline: 5px solid rgba(120,152,190,.45); color: #fff; }
+.indoor { --deep: var(--in-deep); --turf: var(--in-turf); }
+.outdoor { --deep: var(--out-deep); --turf: var(--out-turf); }
+.field { position: relative; background: var(--turf); overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 8px 6% 8px 35%; }
+.field:nth-child(even) { padding: 8px 35% 8px 8%; }
+.fill { position: absolute; inset: auto 0 0; background: var(--deep); transition: height .7s cubic-bezier(.2,.7,.2,1); }
+/* Marke nur im hinteren Streifen, damit sie nie durch die Zahl läuft */
+.fill::before { content: ""; position: absolute; top: 0; left: 0; width: 30.5%; height: 4px; background: var(--ball); }
+.field:nth-child(even) .fill::before { left: auto; right: 0; }
+.field > :not(.fill) { position: relative; }
+.field span { font-size: 14px; line-height: 1.25; font-weight: 600; }
+.field b { font: 700 clamp(36px, 4.5vw, 58px)/1.05 var(--display); }
+.lines { position: absolute; inset: 0; pointer-events: none; }
+.lines i { position: absolute; background: #fff; }
+.lines i:nth-child(1), .lines i:nth-child(2) { width: 2px; top: 0; bottom: 0; left: 15.25%; }
+.lines i:nth-child(2) { left: 84.75%; }
+.lines i:nth-child(3) { height: 2px; left: 15.25%; right: 15.25%; top: calc(50% - 1px); }
+.lines i:nth-child(4) { width: 6px; left: calc(50% - 3px); top: -9px; bottom: -9px; background: #fff; box-shadow: 0 0 0 1px var(--ink); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; color: var(--soft); }
+
+section { background: var(--surface); padding: 30px 32px 32px; margin-top: 28px; }
+.scroll { overflow-x: auto; margin-top: 22px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; }
+thead th { color: var(--soft); font-size: 14px; line-height: 1.3; vertical-align: bottom; padding: 0 14px 10px 0; }
+tbody th small { display: block; font-weight: 400; color: var(--soft); font-size: 14px; }
+.clubs { min-width: 700px; }
+.clubs td, .clubs tbody th { border-top: 1px solid var(--line); padding: 12px 14px 12px 0; }
+.clubs td { width: 15.5%; }
+.meter { display: grid; grid-template-columns: 1fr 46px; align-items: center; gap: 8px; font-weight: 600; }
+.track { height: 14px; background: #e9eef4; }
+.bar { height: 100%; border-radius: 0 4px 4px 0; }
+.bar.Indoor { background: var(--in); } .bar.Outdoor { background: var(--out); }
+.group th { background: none; font: 700 18px var(--display); padding: 20px 0 8px !important; border: 0 !important; }
+
+.hours { min-width: 900px; border-collapse: separate; border-spacing: 2px; }
+.hours thead th { text-align: center; padding: 0 0 6px; font-weight: 500; }
+.hours thead th:first-child { text-align: left; }
+.hours tbody th { white-space: nowrap; padding-right: 14px; font-size: 15px; }
+.hours tbody th.day { font-weight: 400; color: var(--soft); }
+.hours td { text-align: center; height: 32px; font-size: 14px; padding: 0 2px; }
+.hours .first > * { border-top: 12px solid var(--surface); }
+.hours td.none { color: var(--soft); }
+
+#trend { margin-top: 18px; position: relative; }
+#trend svg { display: block; width: 100%; overflow: visible; }
+#trend text { font: 14px var(--text); fill: var(--soft); }
+#trend .end { font-weight: 600; fill: var(--ink); }
+
+details { margin-top: 24px; }
+summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.plain { min-width: 760px; font-size: 15px; }
+.plain td, .plain tbody th { border-top: 1px solid var(--line); padding: 8px 14px 8px 0; }
+.notes { padding-left: 20px; margin: 16px 0 0; max-width: 78ch; }
+.notes li { margin-bottom: 10px; }
+#tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 14px; line-height: 1.4; max-width: 270px; white-space: pre-line; }
+[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 16px 40px; }
+  .filters { position: static; }
+  .courts { grid-template-columns: 1fr; }
+  .field b { font-size: clamp(38px, 9vw, 58px); }
+  section { padding: 24px 16px; margin-inline: -16px; }
+}
+@media (max-width: 560px) {
+  .filters { flex-direction: column; }
+  .filters label { justify-content: space-between; }
+  .court { aspect-ratio: 1 / .92; }
+  .field small { display: none; }
+  .court-head { display: block; } .court-head p { text-align: left; }
+}
+.field small { font-size: 14px; line-height: 1.25; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+@media print { .filters { position: static; } section { break-inside: avoid; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="headline"></h1>
+    <p class="about" id="about"></p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Auswahl">
+    <label>Zeitraum <select id="period"></select></label>
+    <label>Uhrzeiten <select id="window"><option value="core">8 bis 22 Uhr</option><option value="all">Ganze Öffnungszeit</option></select></label>
+    <label>Abend beginnt um <select id="evening"><option value="16">16 Uhr</option><option value="17" selected>17 Uhr</option><option value="18">18 Uhr</option></select></label>
+  </div>
+
+  <div class="courts" id="courts"></div>
+  <div class="key"><span>Dunkle Fläche bis zur gelben Marke: belegt</span><span>Helle Fläche: noch frei</span><span>Wochenende schließt Feiertage ein</span></div>
+
+  <section>
+    <h2>Welcher Club ist wann voll?</h2>
+    <p class="sub">Anteil der belegten Platzzeit. Wochenende heißt Samstag, Sonntag und Feiertag.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Clubvergleich"><table class="clubs" id="clubs"></table></div>
+    <details><summary>Jeden Platz einzeln ansehen</summary><div class="scroll" tabindex="0" role="region" aria-label="Alle Plätze"><table class="plain" id="places"></table></div></details>
+  </section>
+
+  <section>
+    <h2>Zu welcher Stunde ist noch etwas frei?</h2>
+    <p class="sub">Belegung in Prozent je Stunde. Je dunkler, desto voller. Ein Strich heißt geschlossen oder nicht gemessen.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Belegung je Stunde"><table class="hours" id="hours"></table></div>
+  </section>
+
+  <section>
+    <h2>Wie hat sich die Auslastung über die Saison verändert?</h2>
+    <p class="sub" id="trend-sub"></p>
+    <div id="trend"></div>
+    <details><summary>Wochenwerte als Tabelle</summary><div class="scroll"><table class="plain" id="weeks" style="min-width:0"></table></div></details>
+  </section>
+
+  <section>
+    <h2>So sind die Zahlen zu lesen</h2>
+    <ul class="notes" id="notes"></ul>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script type="application/json" id="data"><!-- DATA --></script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const TYPES = ["Indoor", "Outdoor"];
+const PARTS = [["wd", "Mo–Fr untertags"], ["ed", "Wochenende untertags"], ["we", "Mo–Fr abends"], ["ee", "Wochenende abends"]];
+const COLUMNS = [PARTS[0], PARTS[2], PARTS[1], PARTS[3]];
+const num = (value, digits = 0) => value.toLocaleString("de-DE", {maximumFractionDigits: digits});
+const utc = day => new Date(day + "T00:00:00Z");
+const shift = (day, n) => new Date(+utc(day) + n * 864e5).toISOString().slice(0, 10);
+const nice = day => utc(day).toLocaleDateString("de-DE", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+const short = day => utc(day).toLocaleDateString("de-DE", {day: "numeric", month: "numeric", timeZone: "UTC"});
+const isFree = day => [0, 6].includes(utc(day).getUTCDay()) || day in data.holidays;
+
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  const {style, tip, ...rest} = props;
+  Object.assign(node, rest);
+  if (style) node.style.cssText = style;
+  if (tip) node.dataset.tip = tip;
+  node.append(...children);
+  return node;
+}
+
+const records = data.records.map(([day, club, court, slots]) => ({day, club, court, slots, type: data.clubs[club], free: isFree(day)}));
+const firstDay = records[0].day, lastDay = records.at(-1).day;
+const clubs = Object.keys(data.clubs).filter(club => records.some(r => r.club === club));
+const clubStart = Object.fromEntries(clubs.map(club => [club, records.find(r => r.club === club).day]));
+const allFrom = Object.values(clubStart).sort().at(-1);
+const courtCount = filter => new Set(records.filter(filter).map(r => r.club + "\n" + r.court)).size;
+
+const tally = () => ({booked: 0, valid: 0, unclear: 0, days: new Set(), courtDays: new Set()});
+const rate = t => t && t.valid ? 100 * t.booked / t.valid : null;
+const show = value => value === null ? "–" : value > 0 && value < 1 ? "<\u00a01\u00a0%" : value > 99 && value < 100 ? ">\u00a099\u00a0%" : num(value) + "\u00a0%";
+const detail = t => t && t.valid ? num(t.booked / 2, 1) + " von " + num(t.valid / 2, 1) + " Platzstunden belegt\n" + t.days.size + (t.days.size === 1 ? " Tag" : " Tage") + " gemessen" : "Keine Messung";
+
+function settings() {
+  const [from, to] = $("period").value.split("|");
+  const core = $("window").value === "core";
+  return {from, to, open: core ? 8 : 0, close: core ? 22 : 24, evening: Number($("evening").value)};
+}
+
+function collect({from, to, open, close, evening}, keysFor) {
+  const result = new Map();
+  for (const r of records) {
+    if (r.day < from || r.day > to) continue;
+    for (let i = open * 2; i < close * 2; i++) {
+      const state = r.slots[i];
+      if (state === "-") continue;
+      const hour = i >> 1;
+      const part = (r.free ? "e" : "w") + (hour >= evening ? "e" : "d");
+      for (const key of keysFor(r, part, hour)) {
+        if (!result.has(key)) result.set(key, tally());
+        const t = result.get(key);
+        if (state === "?" || state === "u") { t.unclear++; continue; }
+        t.valid++;
+        t.days.add(r.day);
+        t.courtDays.add(r);
+        if (state === "X" || state === "x") t.booked++;
+      }
+    }
+  }
+  return result;
+}
+
+function renderCourts(sums) {
+  // Beim Filtern bleiben die Felder stehen, damit die Füllhöhe sichtbar wandert.
+  if (!$("courts").children.length) {
+    $("courts").append(...TYPES.map(type => el("div", {},
+      el("div", {className: "court-head"}, el("h2", {textContent: type}), el("p", {id: "sum-" + type})),
+      el("div", {className: "court " + type.toLowerCase()},
+        ...PARTS.map(([part, label]) => el("div", {className: "field", id: type + part},
+          el("div", {className: "fill", style: "height:0"}), el("span", {textContent: label}), el("b"), el("small"))),
+        el("div", {className: "lines"}, el("i"), el("i"), el("i"), el("i"))))));
+    $("courts").getBoundingClientRect();
+  }
+  for (const type of TYPES) {
+    const total = sums.get(type);
+    $("sum-" + type).replaceChildren(el("strong", {textContent: show(rate(total))}), " insgesamt, " + courtCount(r => r.type === type) + " Plätze");
+    for (const [part] of PARTS) {
+      const t = sums.get(type + part), field = $(type + part), value = rate(t);
+      field.querySelector(".fill").style.height = (value ?? 0) + "%";
+      field.querySelector("b").textContent = show(value);
+      field.querySelector("small").textContent = value === null ? "Keine Messung"
+        : num((t.valid - t.booked) / 2 / t.courtDays.size, 1) + " von " + num(t.valid / 2 / t.courtDays.size, 1) + " Std. je Platz frei";
+      field.dataset.tip = detail(t) + (value === null ? "" : "\nFreie Stunden: Schnitt pro Platz und Tag");
+    }
+  }
+}
+
+function head(labels) {
+  return el("thead", {}, el("tr", {}, ...labels.map(text => el("th", {scope: "col", textContent: text}))));
+}
+
+function renderClubs(sums) {
+  const body = el("tbody");
+  for (const type of TYPES) {
+    body.append(el("tr", {className: "group"}, el("th", {colSpan: 6, scope: "colgroup", textContent: type})));
+    const members = clubs.filter(club => data.clubs[club] === type).sort((a, b) => (rate(sums.get(b)) ?? -1) - (rate(sums.get(a)) ?? -1));
+    for (const club of members) {
+      body.append(el("tr", {},
+        el("th", {scope: "row"}, club, el("small", {textContent: courtCount(r => r.club === club) + " Plätze" + (clubStart[club] > firstDay ? ", Daten seit " + short(clubStart[club]) : "")})),
+        ...[["", ""], ...COLUMNS].map(([part]) => {
+          const t = sums.get(club + part), value = rate(t);
+          return el("td", {tip: detail(t)}, el("div", {className: "meter"},
+            el("div", {className: "track"}, el("div", {className: "bar " + type, style: "width:" + (value ?? 0) + "%"})),
+            el("span", {textContent: show(value)})));
+        })));
+    }
+  }
+  $("clubs").replaceChildren(head(["Club", "Insgesamt", ...COLUMNS.map(c => c[1])]), body);
+
+  const kind = name => /einzel|single/i.test(name) ? "Einzel" : /doppel|double/i.test(name) ? "Doppel" : "Keine Angabe";
+  const places = [...new Map(records.map(r => [r.club + "\n" + r.court, r])).entries()]
+    .sort(([a, x], [b, y]) => x.type.localeCompare(y.type) || a.localeCompare(b, "de", {numeric: true}));
+  $("places").replaceChildren(head(["Platz", "Art", "Insgesamt", ...COLUMNS.map(c => c[1])]), el("tbody", {}, ...places.map(([key, r]) =>
+    el("tr", {}, el("th", {scope: "row"}, r.court, el("small", {textContent: r.club})), el("td", {textContent: kind(r.court)}),
+      ...["", ...COLUMNS.map(c => c[0])].map(part => el("td", {textContent: show(rate(sums.get(key + part)))}))))));
+}
+
+function renderHours(sums, {open, close}) {
+  const hours = Array.from({length: close - open}, (_, i) => open + i)
+    .filter(hour => clubs.some(club => ["w", "e"].some(d => sums.has(club + d + hour))));
+  const body = el("tbody");
+  for (const type of TYPES) for (const club of clubs.filter(c => data.clubs[c] === type)) {
+    [["w", "Mo–Fr"], ["e", "Wochenende"]].forEach(([d, label], i) => {
+      const row = el("tr", {className: i ? "" : "first"});
+      if (!i) row.append(el("th", {scope: "rowgroup", rowSpan: 2, textContent: club}));
+      row.append(el("th", {scope: "row", className: "day", textContent: label}), ...hours.map(hour => {
+        const t = sums.get(club + d + hour), value = rate(t);
+        const tip = club + ", " + label + ", " + hour + " bis " + (hour + 1) + " Uhr\n" + detail(t);
+        if (value === null) return el("td", {className: "none", textContent: "–", tip});
+        const alpha = .07 + .93 * value / 100;
+        return el("td", {textContent: num(value), tip, style: "background:rgba(var(--" + (type === "Indoor" ? "in" : "out") + "-rgb)," + alpha.toFixed(2) + ");color:" + (value > 72 ? "#fff" : "var(--ink)")});
+      }));
+      body.append(row);
+    });
+  }
+  $("hours").replaceChildren(head(["Club", "", ...hours.map(h => h + " Uhr")]), body);
+}
+
+function weekOf(day) {
+  const monday = shift(day, -((utc(day).getUTCDay() + 6) % 7));
+  const thursday = utc(shift(monday, 3));
+  return {monday, label: "KW " + Math.ceil((thursday - Date.UTC(thursday.getUTCFullYear(), 0, 1) + 864e5) / 6048e5)};
+}
+
+function renderTrend(options) {
+  // Angebrochene Wochen sind markiert, weil ihr Wochenendanteil den Vergleich verzerrt.
+  const sums = collect({...options, from: firstDay, to: lastDay}, r => [r.type + weekOf(r.day).monday]);
+  const weeks = [...new Map(records.map(r => [weekOf(r.day).monday, weekOf(r.day)])).values()]
+    .map(w => ({...w, partial: w.monday < firstDay || shift(w.monday, 6) >= lastDay}));
+  $("trend-sub").textContent = "Alle Kalenderwochen seit Beginn der Messung am " + short(firstDay) + ", unabhängig vom gewählten Zeitraum. Gestrichelt: Woche nicht vollständig gemessen.";
+  $("weeks").replaceChildren(head(["Woche", "Beginn", ...TYPES]), el("tbody", {}, ...weeks.map(w => el("tr", {},
+    el("th", {scope: "row", textContent: w.label + (w.partial ? " (unvollständig)" : "")}), el("td", {textContent: short(w.monday < firstDay ? firstDay : w.monday)}),
+    ...TYPES.map(type => el("td", {textContent: show(rate(sums.get(type + w.monday)))}))))));
+  if (weeks.length < 2) { $("trend").textContent = "Für den Verlauf braucht es mindestens zwei Wochen."; return; }
+
+  const width = Math.max(300, $("trend").clientWidth), height = 300, left = 46, right = 116, top = 26, bottom = 30;
+  const x = i => left + i * (width - left - right) / (weeks.length - 1);
+  const y = v => top + (100 - v) * (height - top - bottom) / 100;
+  const svg = (tag, attrs, text) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text) node.textContent = text;
+    return node;
+  };
+  const root = svg("svg", {viewBox: `0 0 ${width} ${height}`, height, role: "img", "aria-label": "Wöchentliche Auslastung Indoor und Outdoor, Werte in der Tabelle darunter"});
+  for (const v of [0, 25, 50, 75, 100]) root.append(svg("line", {x1: left, x2: width - right, y1: y(v), y2: y(v), stroke: "#d3dce7"}),
+    svg("text", {x: left - 8, y: y(v) + 5, "text-anchor": "end"}, v + " %"));
+  const every = Math.ceil(weeks.length / ((width - left - right) / 62));
+  weeks.forEach((w, i) => { if (i % every === 0) root.append(svg("text", {x: x(i), y: height - 6, "text-anchor": "middle"}, w.label)); });
+  const joined = weeks.findIndex(w => allFrom > firstDay && allFrom >= w.monday && allFrom <= shift(w.monday, 6));
+  if (joined > 0) {
+    const name = clubs.find(club => clubStart[club] === allFrom), late = x(joined) > width * .6;
+    root.append(svg("line", {x1: x(joined), x2: x(joined), y1: top, y2: y(0), stroke: "#4d5d78", "stroke-width": 1}),
+      svg("text", {x: x(joined) + (late ? -8 : 8), y: y(38), "text-anchor": late ? "end" : "start"}, (width < 560 ? name.split(" ")[0] : name) + " kommt dazu"));
+  }
+  const cross = svg("line", {y1: top, y2: y(0), stroke: "#14233f", visibility: "hidden"});
+  root.append(cross);
+  for (const type of TYPES) {
+    const stroke = type === "Indoor" ? "#2459c9" : "#1f8a55";
+    const points = weeks.map((w, i) => [i, rate(sums.get(type + w.monday))]).filter(p => p[1] !== null);
+    if (!points.length) continue;
+    points.slice(1).forEach(([i, v], n) => {
+      const [before, value] = points[n], line = svg("line", {x1: x(before), y1: y(value), x2: x(i), y2: y(v), stroke, "stroke-width": 2.5, "stroke-linecap": "round"});
+      if (weeks[i].partial || weeks[before].partial) line.setAttribute("stroke-dasharray", "2 6");
+      root.append(line);
+    });
+    const [i, v] = points.at(-1);
+    root.append(svg("circle", {cx: x(i), cy: y(v), r: 5, fill: stroke, stroke: "#fff", "stroke-width": 2}), svg("text", {x: x(i) + 11, y: y(v) + 5, class: "end"}, type + " " + show(v)));
+  }
+  root.addEventListener("pointermove", event => {
+    const box = root.getBoundingClientRect();
+    const i = Math.max(0, Math.min(weeks.length - 1, Math.round(((event.clientX - box.left) * width / box.width - left) / (width - left - right) * (weeks.length - 1))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    const w = weeks[i];
+    showTip(w.label + ", " + short(w.monday < firstDay ? firstDay : w.monday) + " bis " + short(shift(w.monday, 6) > lastDay ? lastDay : shift(w.monday, 6)) + (w.partial ? " (unvollständig)" : "") + "\n" + TYPES.map(type => type + ": " + show(rate(sums.get(type + w.monday)))).join("\n"), event);
+  });
+  root.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); $("tip").hidden = true; });
+  $("trend").replaceChildren(root);
+}
+
+function renderNotes(sums, options) {
+  const unclear = clubs.map(club => [club, sums.get(club)?.unclear ?? 0]).filter(([, n]) => n);
+  const holidays = Object.keys(data.holidays).filter(day => day >= options.from && day <= options.to).sort();
+  $("notes").replaceChildren(...[
+    "Belegt heißt: online nicht mehr buchbar. Das sind meist Buchungen, können aber auch Kurse, Wartung, Sperren oder zu kurze Lücken sein.",
+    "Gemessen wird um 6, 10 und 15 Uhr. Wer nach 15 Uhr noch für denselben Abend bucht, fehlt. Abends ist es also eher etwas voller als hier gezeigt.",
+    "Die Outdoor-Zahlen stammen aus Herbst und Winter. Sie sagen nichts darüber, wie voll die Außenplätze im Sommer sind.",
+    "Als Feiertag zählen die gesetzlichen Feiertage in Augsburg" + (holidays.length ? ", im gewählten Zeitraum: " + holidays.map(day => data.holidays[day] + " (" + short(day) + ")").join(", ") : ". Im gewählten Zeitraum liegt keiner") + ". Heiligabend, Silvester und Schulferien zählen nach ihrem Wochentag.",
+    ...clubs.filter(club => clubStart[club] > options.from).map(club => club + " ist erst seit " + short(clubStart[club]) + " in den Daten. Die Summen für " + data.clubs[club] + " enthalten den Club erst ab dann. Für einen Vergleich über denselben Zeitraum oben „Seit " + short(allFrom) + "“ wählen."),
+    unclear.length ? "Nicht eingerechnet sind Zeiten, bei denen unklar ist, ob ein Club ausgebucht oder geschlossen war: " + unclear.map(([club, n]) => club + " " + num(n / 2) + " Platzstunden").join(", ") + "." : "",
+    "8 bis 22 Uhr ist voreingestellt, weil Langweid auch nachts offen hat. Mit den leeren Nachtstunden sähe der Club im Vergleich schlechter aus."
+  ].filter(Boolean).map(textContent => el("li", {textContent})));
+}
+
+function render() {
+  const options = settings();
+  const sums = collect(options, (r, part, hour) => {
+    const place = r.club + "\n" + r.court;
+    return [r.type, r.type + part, r.club, r.club + part, place, place + part, r.club + part[0] + hour];
+  });
+  const evening = type => show(rate(sums.get(type + "we"))).replace("<", "unter").replace(">", "über");
+  $("headline").textContent = "Abends unter der Woche sind indoor " + evening("Indoor") + " der Platzzeit belegt, outdoor " + evening("Outdoor");
+  $("about").textContent = "Auslastung von " + clubs.length + " Padel-Clubs im Raum Augsburg, " + nice(options.from) + " bis " + nice(options.to) + ". Letzte Messung: " + nice(data.latest.slice(0, 10)) + ", " + data.latest.slice(11) + " Uhr.";
+  renderCourts(sums);
+  renderClubs(sums);
+  renderHours(sums, options);
+  renderTrend(options);
+  renderNotes(sums, options);
+}
+
+function showTip(text, event) {
+  const tip = $("tip");
+  tip.textContent = text;
+  tip.hidden = false;
+  tip.style.left = Math.max(8, Math.min(event.clientX + 14, innerWidth - tip.offsetWidth - 8)) + "px";
+  tip.style.top = (event.clientY + 18 + tip.offsetHeight > innerHeight ? event.clientY - tip.offsetHeight - 12 : event.clientY + 18) + "px";
+}
+document.addEventListener("pointermove", event => {
+  if (event.target.closest("#trend")) return;
+  const target = event.target.closest("[data-tip]");
+  if (target) showTip(target.dataset.tip, event); else $("tip").hidden = true;
+});
+document.addEventListener("scroll", () => { $("tip").hidden = true; }, {passive: true, capture: true});
+
+const periods = [];
+periods.push([firstDay, lastDay, "Alles seit " + short(firstDay)]);
+if (allFrom > firstDay) periods.push([allFrom, lastDay, "Seit " + short(allFrom) + " (alle Clubs dabei)"]);
+for (const n of [7, 14, 30]) if (shift(lastDay, 1 - n) >= firstDay) periods.push([shift(lastDay, 1 - n), lastDay, "Letzte " + n + " Tage"]);
+for (const month of [...new Set(records.map(r => r.day.slice(0, 7)))].reverse()) {
+  const days = records.filter(r => r.day.startsWith(month)).map(r => r.day);
+  periods.push([days[0], days.at(-1), utc(month + "-01").toLocaleDateString("de-DE", {month: "long", year: "numeric", timeZone: "UTC"})]);
+}
+$("period").append(...periods.map(([from, to, label]) => new Option(label, from + "|" + to)));
+for (const id of ["period", "window", "evening"]) $(id).addEventListener("change", render);
+let resizing;
+addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => renderTrend(settings()), 120); });
+render();
+</script>
+</body>
+</html>

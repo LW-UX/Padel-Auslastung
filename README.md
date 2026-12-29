@@ -41,7 +41,15 @@ Die Oberfläche bietet frei wählbare Zeiträume, Tages-, Wochen- und Monatsansi
 
 „Plätze direkt vergleichen“ zeigt Kennzahlen, Zeitverlauf, Auslastung nach Uhrzeit und Einnahmen in einheitlichen Zeilen pro Platz. In diesem Modus öffnet ein Tageswert die Halbstunden aller Plätze für denselben Tag.
 
-Für die Quote zählt jeder auswertbare Halbstundenblock einmal. Pro Block gilt der jüngste erfasste Stand, einschließlich Vorschauen, wenn vom Spieltag keine Messung vorliegt. Mehrdeutige Meldungen sind standardmäßig ausgeklammert. Die Übersicht zur Datenbasis zeigt Erfassungslücken und Vorschauanteile.
+Für die Quote zählt jeder auswertbare Halbstundenblock einmal. Pro Block gilt der jüngste erfasste Stand, einschließlich Vorschauen, wenn vom Spieltag keine Messung vorliegt. Meldet Playtomic für einen Club keine freien Slots, zählt er als ausgebucht, wenn die letzte eindeutige Messung davor dieselben Stunden schon zu mindestens 80 % belegt zeigte (`SOLD_OUT_SHARE` in `build_dashboard.py`). Sonst gilt die Meldung als mehrdeutig und ist standardmäßig ausgeklammert. Die Übersicht zur Datenbasis zeigt Erfassungslücken und Vorschauanteile.
+
+### Konkurrenzanalyse
+
+`konkurrenz-analyse.html` ist eine eigene, kürzere Auswertung: Indoor gegen Outdoor, untertags gegen abends, Mo–Fr gegen Wochenende und Feiertage, je Club und Stunde. Neu bauen:
+
+```bash
+python3 -B build_konkurrenz.py
+```
 
 ### Zahlungen importieren
 

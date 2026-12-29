@@ -18,12 +18,32 @@ COURT_TYPES = {
     "TSG Lechhausen": "Outdoor",
 }
 SLOTS_PER_DAY = 24 * 60 // BLOCK_MIN
+# Nur diese Notiz macht belegte Blöcke unsicher. "nachgeholt um ..." oder "Club-Daten aus Zwischenspeicher" sind normale Messungen.
+AMBIGUOUS_NOTE = "keine freien Online-Slots"
+# Ohne freie Slots gilt ein Club als ausgebucht, wenn die letzte eindeutige Messung dieselben Stunden schon so voll zeigte.
+SOLD_OUT_SHARE = 0.8
 CONFLICT_MARKERS = {"=======", "<<<<<<<", ">>>>>>>", "|||||||"}
+
+
+def sold_out_runs(measurements):
+    """Läufe ohne freie Slots, deren Stunden in der letzten eindeutigen Messung davor schon fast voll waren."""
+    result = set()
+    for (club, day), runs in measurements.items():
+        clear = None
+        for run, (ambiguous, blocks) in sorted(runs.items()):
+            if not ambiguous:
+                clear = blocks
+                continue
+            known = [clear[key] for key in blocks if key in clear] if clear else []
+            if known and known.count("X") >= SOLD_OUT_SHARE * len(known):
+                result.add((club, day, run))
+    return result
 
 
 def load_data(path):
     """Wählt je Platz, Spieltag und Uhrzeit den jüngsten erfassten Stand."""
     snapshots = {}
+    measurements = {}
     clubs = {club["name"]: COURT_TYPES.get(club["name"], "Unbekannt") for club in CLUBS}
     runs = {}
     latest = None
@@ -56,7 +76,7 @@ def load_data(path):
                         or pattern.count("X") != int(row["booked_blocks"])
                         or set(pattern) - {"X", "."}):
                     raise ValueError("Ungültiges Halbstundenraster.")
-                ambiguous = bool(row["note"])
+                ambiguous = AMBIGUOUS_NOTE in (row["note"] or "")
             except (TypeError, ValueError) as error:
                 raise ValueError(f"CSV-Zeile {rows.line_num}: {error}") from error
 
@@ -64,10 +84,13 @@ def load_data(path):
             runs[club] = max(run, runs.get(club, run))
             latest = max(run, latest or run)
             slots = snapshots.setdefault((day, club, court), [None] * SLOTS_PER_DAY)
+            blocks = measurements.setdefault((club, day), {}).setdefault(run, (ambiguous, {}))[1]
             for i, status in enumerate(pattern, offset // BLOCK_MIN):
+                blocks[court, i] = status
                 if slots[i] is None or run >= slots[i][0]:
                     slots[i] = (run, "?" if ambiguous and status == "X" else status)
 
+    sold_out = sold_out_runs(measurements)
     records = []
     for (day, club, court), slots in sorted(snapshots.items()):
         if day > latest.date():
@@ -79,6 +102,8 @@ def load_data(path):
                 states.append("-")
                 continue
             run, state = measurement
+            if state == "?" and (club, day, run) in sold_out:
+                state = "X"
             states.append({"X": "x", ".": "f", "?": "u"}[state] if run.date() < day else state)
         if any(state != "-" for state in states):
             records.append([day.isoformat(), club, court, "".join(states)])

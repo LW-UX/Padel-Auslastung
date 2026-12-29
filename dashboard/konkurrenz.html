@@ -109,6 +109,11 @@ summary { cursor: pointer; font-weight: 600; min-height: 28px; }
 .field small { font-size: 14px; line-height: 1.25; }
 @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
 @media print { .filters { position: static; } section { break-inside: avoid; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+/* Vorschauen wie in WhatsApp führen kein JavaScript aus: dort stehen die fest eingebauten Zahlen ohne Filter. */
+html:not(.js) .filters { display: none; }
+html.js .static-note { display: none; }
+.static-note { color: var(--soft); font-size: 14px; }
+html:not(.js) #trend svg { height: auto; max-width: 620px; }
 </style>
 </head>
 <body>
@@ -117,6 +122,8 @@ summary { cursor: pointer; font-weight: 600; min-height: 28px; }
     <h1 id="headline"></h1>
     <p class="about" id="about"></p>
   </header>
+
+  <p class="static-note">Diese Vorschau zeigt den gesamten Zeitraum, 8 bis 22 Uhr, Abend ab 17 Uhr. Zum Filtern die Datei in einem Browser öffnen.</p>
 
   <div class="filters" role="group" aria-label="Auswahl">
     <label>Zeitraum <select id="period"></select></label>
@@ -156,6 +163,7 @@ summary { cursor: pointer; font-weight: 600; min-height: 28px; }
 <script type="application/json" id="data"><!-- DATA --></script>
 <script>
 "use strict";
+document.documentElement.classList.add("js");
 const data = JSON.parse(document.getElementById("data").textContent);
 const $ = id => document.getElementById(id);
 const TYPES = ["Indoor", "Outdoor"];
@@ -357,6 +365,21 @@ function renderTrend(options) {
   $("trend").replaceChildren(root);
 }
 
+// Tage mit unklaren Zeiten eines Clubs, z. B. "8.11. (10:30 bis 22:00 Uhr)".
+function unclearDays(club, {from, to, open, close}) {
+  const days = new Map();
+  for (const r of records) {
+    if (r.club !== club || r.day < from || r.day > to) continue;
+    for (let i = open * 2; i < close * 2; i++) {
+      if (r.slots[i] !== "?" && r.slots[i] !== "u") continue;
+      const [start, end] = days.get(r.day) ?? [i, i + 1];
+      days.set(r.day, [Math.min(start, i), Math.max(end, i + 1)]);
+    }
+  }
+  const clock = i => (i >> 1) + ":" + (i % 2 ? "30" : "00");
+  return [...days].map(([day, [start, end]]) => short(day) + " (" + clock(start) + " bis " + clock(end) + " Uhr)").join(", ");
+}
+
 function renderNotes(sums, options) {
   const unclear = clubs.map(club => [club, sums.get(club)?.unclear ?? 0]).filter(([, n]) => n);
   const holidays = Object.keys(data.holidays).filter(day => day >= options.from && day <= options.to).sort();
@@ -366,7 +389,7 @@ function renderNotes(sums, options) {
     "Die Outdoor-Zahlen stammen aus Herbst und Winter. Sie sagen nichts darüber, wie voll die Außenplätze im Sommer sind.",
     "Als Feiertag zählen die gesetzlichen Feiertage in Augsburg" + (holidays.length ? ", im gewählten Zeitraum: " + holidays.map(day => data.holidays[day] + " (" + short(day) + ")").join(", ") : ". Im gewählten Zeitraum liegt keiner") + ". Heiligabend, Silvester und Schulferien zählen nach ihrem Wochentag.",
     ...clubs.filter(club => clubStart[club] > options.from).map(club => club + " ist erst seit " + short(clubStart[club]) + " in den Daten. Die Summen für " + data.clubs[club] + " enthalten den Club erst ab dann. Für einen Vergleich über denselben Zeitraum oben „Seit " + short(allFrom) + "“ wählen."),
-    unclear.length ? "Nicht eingerechnet sind Zeiten, bei denen unklar ist, ob ein Club ausgebucht oder geschlossen war: " + unclear.map(([club, n]) => club + " " + num(n / 2) + " Platzstunden").join(", ") + "." : "",
+    unclear.length ? "Nicht mitgezählt, also weder als belegt noch als frei, sind Zeiten ohne einen einzigen freien Platz, bei denen unklar ist, ob der Club ausgebucht, gesperrt oder geschlossen war. " + unclear.map(([club, n]) => club + ": " + unclearDays(club, options) + ", zusammen " + num(n / 2) + " Platzstunden.").join(" ") : "",
     "8 bis 22 Uhr ist voreingestellt, weil Langweid auch nachts offen hat. Mit den leeren Nachtstunden sähe der Club im Vergleich schlechter aus."
   ].filter(Boolean).map(textContent => el("li", {textContent})));
 }
@@ -409,7 +432,7 @@ for (const month of [...new Set(records.map(r => r.day.slice(0, 7)))].reverse())
   const days = records.filter(r => r.day.startsWith(month)).map(r => r.day);
   periods.push([days[0], days.at(-1), utc(month + "-01").toLocaleDateString("de-DE", {month: "long", year: "numeric", timeZone: "UTC"})]);
 }
-$("period").append(...periods.map(([from, to, label]) => new Option(label, from + "|" + to)));
+$("period").replaceChildren(...periods.map(([from, to, label]) => new Option(label, from + "|" + to)));
 for (const id of ["period", "window", "evening"]) $(id).addEventListener("change", render);
 let resizing;
 addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => renderTrend(settings()), 120); });

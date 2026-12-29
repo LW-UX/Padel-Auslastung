@@ -51,6 +51,8 @@ Für die Quote zählt jeder auswertbare Halbstundenblock einmal. Pro Block gilt 
 python3 -B build_konkurrenz.py
 ```
 
+Das Skript schreibt die fertigen Zahlen mit Google Chrome fest in die Datei. So erscheinen sie auch in Vorschauen ohne JavaScript, etwa in WhatsApp. Die Filter gibt es nur in einem Browser.
+
 ### Zahlungen importieren
 
 In der Rubrik „Preise und Einnahmen“ gibt es eine CSV-Vorlage für einen lokalen Import. Erwartet wird eine Summenzeile je Spieltag und Platz mit diesen Spalten:

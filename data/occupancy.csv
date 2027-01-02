@@ -7579,3 +7579,47 @@ run_at,club,date,weekday,days_ahead,court,total_blocks,booked_blocks,occupancy_p
 2027-01-01 15:07,TSG Lechhausen,2027-01-05,Di,4,Court 1,28,0,0.0,0.0,0.0,0.0,08:00,............................,
 2027-01-01 15:07,TSG Lechhausen,2027-01-05,Di,4,Court 2,28,0,0.0,0.0,0.0,0.0,08:00,............................,
 2027-01-01 15:07,TSG Lechhausen,2027-01-05,Di,4,Court 3,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2027-01-02 06:07,Serve One Langweid,2027-01-02,Sa,0,ALLE,105,90,85.7,66.7,100.0,90.5,06:30,,
+2027-01-02 06:07,Serve One Langweid,2027-01-02,Sa,0,Padel 1 Doppel,35,28,80.0,63.6,100.0,78.6,06:30,....XXXXXXXXXXXXXXXXXXXXXXXXXXXX...,
+2027-01-02 06:07,Serve One Langweid,2027-01-02,Sa,0,Padel 2 Doppel,35,32,91.4,72.7,100.0,100.0,06:30,...XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2027-01-02 06:07,Serve One Langweid,2027-01-02,Sa,0,Padel 3 Einzel,35,30,85.7,63.6,100.0,92.9,06:30,....XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.,
+2027-01-02 06:07,Serve One Langweid,2027-01-06,Mi,4,ALLE,114,67,58.8,28.6,96.7,61.9,05:00,,
+2027-01-02 06:07,Serve One Langweid,2027-01-06,Mi,4,Padel 1 Doppel,38,24,63.2,35.7,100.0,64.3,05:00,.........XXXXXXXXXXXXXXXXXXXXX...XXX..,
+2027-01-02 06:07,Serve One Langweid,2027-01-06,Mi,4,Padel 2 Doppel,38,24,63.2,21.4,100.0,78.6,05:00,...........XXXXXXXXXXXXXXXXXXXXXXXX...,
+2027-01-02 06:07,Serve One Langweid,2027-01-06,Mi,4,Padel 3 Einzel,38,19,50.0,28.6,90.0,42.9,05:00,........XXXX...XXXXXXXXXXXXXXX........,
+2027-01-02 06:07,Serve One Bergheim,2027-01-02,Sa,0,ALLE,60,54,90.0,70.0,100.0,100.0,07:00,,
+2027-01-02 06:07,Serve One Bergheim,2027-01-02,Sa,0,Single Court,30,27,90.0,70.0,100.0,100.0,07:00,...XXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2027-01-02 06:07,Serve One Bergheim,2027-01-02,Sa,0,Doppel Court,30,27,90.0,70.0,100.0,100.0,07:00,...XXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2027-01-02 06:07,Serve One Bergheim,2027-01-06,Mi,4,ALLE,60,42,70.0,40.0,90.0,80.0,07:00,,
+2027-01-02 06:07,Serve One Bergheim,2027-01-06,Mi,4,Single Court,30,18,60.0,40.0,80.0,60.0,07:00,.....XXXX...XXXXXXXXXXXXXX....,
+2027-01-02 06:07,Serve One Bergheim,2027-01-06,Mi,4,Doppel Court,30,24,80.0,40.0,100.0,100.0,07:00,......XXXXXXXXXXXXXXXXXXXXXXXX,
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-02,Sa,0,ALLE,175,175,100.0,100.0,100.0,100.0,09:00,,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-02,Sa,0,Padel 1 | Double,25,25,100.0,100.0,100.0,100.0,09:00,XXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-02,Sa,0,Padel 2 | Double,25,25,100.0,100.0,100.0,100.0,09:00,XXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-02,Sa,0,Padel 3 | Double,25,25,100.0,100.0,100.0,100.0,09:00,XXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-02,Sa,0,Padel 4 | Double,25,25,100.0,100.0,100.0,100.0,09:00,XXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-02,Sa,0,Padel 5 | Double,25,25,100.0,100.0,100.0,100.0,09:00,XXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-02,Sa,0,Padel 6 | Single,25,25,100.0,100.0,100.0,100.0,09:00,XXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-02,Sa,0,Padel 7 | Single,25,25,100.0,100.0,100.0,100.0,09:00,XXXXXXXXXXXXXXXXXXXXXXXXX,keine freien Online-Slots (ausgebucht oder nicht online buchbar)
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-06,Mi,4,ALLE,203,193,95.1,96.4,94.3,94.8,08:00,,
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-06,Mi,4,Padel 1 | Double,29,29,100.0,100.0,100.0,100.0,08:00,XXXXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-06,Mi,4,Padel 2 | Double,29,29,100.0,100.0,100.0,100.0,08:00,XXXXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-06,Mi,4,Padel 3 | Double,29,27,93.1,100.0,100.0,81.8,08:00,XXXXXXXXXXXXXXXXXXXXXXXXX..XX,
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-06,Mi,4,Padel 4 | Double,29,29,100.0,100.0,100.0,100.0,08:00,XXXXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-06,Mi,4,Padel 5 | Double,29,25,86.2,75.0,100.0,81.8,08:00,XX..XXXXXXXXXXXXXXXXXXXXX..XX,
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-06,Mi,4,Padel 6 | Single,29,29,100.0,100.0,100.0,100.0,08:00,XXXXXXXXXXXXXXXXXXXXXXXXXXXXX,
+2027-01-02 06:07,4030 Padel Club Augsburg,2027-01-06,Mi,4,Padel 7 | Single,29,25,86.2,100.0,60.0,100.0,08:00,XXXXXXXXXX....XXXXXXXXXXXXXXX,
+2027-01-02 06:07,DJK Lechhausen,2027-01-02,Sa,0,ALLE,64,2,3.1,10.0,0.0,0.0,07:00,,
+2027-01-02 06:07,DJK Lechhausen,2027-01-02,Sa,0,Padel-Court 1,32,2,6.2,20.0,0.0,0.0,07:00,......XX........................,
+2027-01-02 06:07,DJK Lechhausen,2027-01-02,Sa,0,Padel-Court 2,32,0,0.0,0.0,0.0,0.0,07:00,................................,
+2027-01-02 06:07,DJK Lechhausen,2027-01-06,Mi,4,ALLE,64,0,0.0,0.0,0.0,0.0,07:00,,
+2027-01-02 06:07,DJK Lechhausen,2027-01-06,Mi,4,Padel-Court 1,32,0,0.0,0.0,0.0,0.0,07:00,................................,
+2027-01-02 06:07,DJK Lechhausen,2027-01-06,Mi,4,Padel-Court 2,32,0,0.0,0.0,0.0,0.0,07:00,................................,
+2027-01-02 06:07,TSG Lechhausen,2027-01-02,Sa,0,ALLE,84,0,0.0,0.0,0.0,0.0,08:00,,
+2027-01-02 06:07,TSG Lechhausen,2027-01-02,Sa,0,Court 1,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2027-01-02 06:07,TSG Lechhausen,2027-01-02,Sa,0,Court 2,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2027-01-02 06:07,TSG Lechhausen,2027-01-02,Sa,0,Court 3,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2027-01-02 06:07,TSG Lechhausen,2027-01-06,Mi,4,ALLE,84,0,0.0,0.0,0.0,0.0,08:00,,
+2027-01-02 06:07,TSG Lechhausen,2027-01-06,Mi,4,Court 1,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2027-01-02 06:07,TSG Lechhausen,2027-01-06,Mi,4,Court 2,28,0,0.0,0.0,0.0,0.0,08:00,............................,
+2027-01-02 06:07,TSG Lechhausen,2027-01-06,Mi,4,Court 3,28,0,0.0,0.0,0.0,0.0,08:00,............................,
